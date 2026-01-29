@@ -14,5 +14,25 @@ export const routes: Routes = [
   { path: 'registro', component: RegistroComponent },
   { path: 'listado-registros', component: ListadoRegistrosComponent },
   { path: 'sales/formulario-articulos', component: FormularioArticulosComponent },
-  { path: 'sales/listado-articulos', component: ListadoArticulosComponent}
+  { path: 'sales/listado-articulos', component: ListadoArticulosComponent},
+  {
+    path: 'gallery',
+    loadComponent: () =>
+      import('./pages/gallery/gallery.component')
+        .then(m => m.GalleryComponent)
+  },
+  {
+    path: 'chat',
+    loadComponent: () =>
+      import('./pages/chat/chat.component')
+      .then(m => m.ChatComponent)
+  },
+
+  {
+    path: 'chatdeepseek',
+    loadComponent: () => 
+      import('./pages/chat-deepseek/chat-deepseek.component')
+    .then(m => m.ChatdeepseekComponent)
+  },
+  
 ];

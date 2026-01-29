@@ -2,9 +2,7 @@ import { Injectable } from "@angular/core";
 import { Storage } from "@ionic/storage-angular";
 import { BehaviorSubject } from "rxjs";
 
-/* =========================
-   MODELO REGISTROS USUARIO
-========================= */
+
 export type Registro = {
   nombre: string;
   correo: string;
@@ -17,9 +15,7 @@ export type Registro = {
   createdAt: string;
 };
 
-/* =========================
-   MODELO ARTÍCULOS
-========================= */
+
 export type Articulo = {
   nombre_articulo: string;
   precio: number;
@@ -37,7 +33,6 @@ export class StorageService {
   private readonly REGISTROS_KEY = 'registros';
   private readonly ARTICULOS_KEY = 'articulos';
 
-  // Subjects para emitir cambios en tiempo real
   registros$ = new BehaviorSubject<Registro[]>([]);
   articulos$ = new BehaviorSubject<Articulo[]>([]);
 
@@ -47,14 +42,13 @@ export class StorageService {
     if (this._storage) return;
     this._storage = await this.storage.create();
 
-    // Inicializar valores en memoria reactiva
+   
     this.registros$.next(await this.getRegistros());
     this.articulos$.next(await this.getArticulos());
   }
 
-  /* =========================
-     REGISTROS USUARIOS
-  ========================= */
+
+
 
   async addRegistro(data: Omit<Registro, 'createdAt'>): Promise<void> {
     await this.init();
@@ -67,7 +61,7 @@ export class StorageService {
 
     const actualizados = [nuevo, ...registros];
     await this._storage!.set(this.REGISTROS_KEY, actualizados);
-    this.registros$.next(actualizados); // 🔔 Notificar cambio
+    this.registros$.next(actualizados);
   }
 
   async getRegistros(): Promise<Registro[]> {
@@ -78,12 +72,8 @@ export class StorageService {
   async clearRegistros(): Promise<void> {
     await this.init();
     await this._storage!.remove(this.REGISTROS_KEY);
-    this.registros$.next([]); // 🔔 Vaciar lista en memoria
+    this.registros$.next([]); 
   }
-
-  /* =========================
-     ARTÍCULOS
-  ========================= */
 
   async addArticulo(data: Omit<Articulo, 'createdAt'>): Promise<void> {
     await this.init();
@@ -96,7 +86,7 @@ export class StorageService {
 
     const actualizados = [nuevo, ...articulos];
     await this._storage!.set(this.ARTICULOS_KEY, actualizados);
-    this.articulos$.next(actualizados); // 🔔 Notificar cambio
+    this.articulos$.next(actualizados); 
   }
 
   async getArticulos(): Promise<Articulo[]> {
@@ -107,6 +97,6 @@ export class StorageService {
   async clearArticulos(): Promise<void> {
     await this.init();
     await this._storage!.remove(this.ARTICULOS_KEY);
-    this.articulos$.next([]); // 🔔 Vaciar lista en memoria
+    this.articulos$.next([]); 
   }
 }
